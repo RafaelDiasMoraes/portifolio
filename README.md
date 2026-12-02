@@ -22,7 +22,7 @@ Push this repository to GitHub with `main` as its default branch. Under **Settin
 - `index.html` contains the introduction, career history, skills, and contact details.
 - `assets/videos/` contains optimized 720p H.264/AAC copies of the seven supplied reels, retaining their audio. Original files remain untouched outside this repository.
 - `assets/posters/` contains stills extracted from those reels.
-- `assets/Rafael-Moraes-Resume.pdf` is the supplied résumé.
+- `resume.html` presents the supplied résumé as a responsive web page. The original PDF is not included in the site assets or deployment.
 - DM Sans and Space Grotesk load from Google Fonts; local system fallbacks work offline.
 
 Gallery videos load when they enter view and loop silently. Offscreen, filtered, and background-tab previews pause, as do all previews while a detail dialog is open. A Pause previews button controls gallery motion; reduced-motion visitors start with previews paused. Clicking a preview opens its details. Each detail player starts muted at 25% volume and offers an explicit Unmute button, a volume slider, and native playback controls. Closing the dialog stops and unloads its video and resumes eligible gallery previews.

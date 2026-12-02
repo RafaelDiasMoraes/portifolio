@@ -11,8 +11,12 @@ for (const id of ids) {
 }
 if (ids.length !== 7 || new Set(ids).size !== ids.length)
   throw new Error("Expected seven distinct projects");
-const html = await readFile(new URL("index.html", root), "utf8");
-for (const [, target] of html.matchAll(/(?:href|src)="([^"#]+)"/g)) {
-  if (!/^(https?:|mailto:)/.test(target)) await access(new URL(target, root));
+for (const page of ["index.html", "resume.html"]) {
+  const html = await readFile(new URL(page, root), "utf8");
+  for (const [, target] of html.matchAll(/(?:href|src)="([^"#]+)"/g)) {
+    if (!/^(https?:|mailto:)/.test(target)) await access(new URL(target, root));
+  }
 }
-console.log("Verified seven project video/poster pairs and local page links.");
+console.log(
+  "Verified seven project video/poster pairs and links on both pages.",
+);
