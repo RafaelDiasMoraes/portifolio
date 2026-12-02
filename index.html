@@ -1,57 +1,272 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101310">
-  <meta name="description" content="Rafael Moraes — Unity Game Developer. 7+ years building mobile gameplay, multiplayer systems, and polished player experiences with Unity and C#.">
-  <meta property="og:title" content="Rafael Moraes | Unity Game Developer">
-  <meta property="og:description" content="Selected gameplay, professional experience, and experiments in game development.">
-  <meta property="og:type" content="website">
-  <title>Rafael Moraes | Unity Game Developer</title>
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" type="module"></script>
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="header wrap">
-    <a class="brand" href="#" aria-label="Rafael Moraes home"><span class="brand-icon">rm<span>·</span></span><span>RAFAEL MORAES</span></a>
-    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a></nav>
-    <a class="header-contact" href="#contact">Let’s talk <span class="contact-dot" aria-hidden="true"></span></a>
-  </header>
-  <main id="main">
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="tiny-cross" aria-hidden="true">✳</span> UNITY GAME DEVELOPER</p>
-        <h1 id="hero-title">Making systems.<br>Creating <span class="serif">play.</span></h1>
-        <p class="hero-description">I’m Rafael, a game developer turning complex ideas into gameplay that feels right. 7+ years building mobile experiences with Unity &amp; C#.</p>
-        <div class="hero-actions"><a class="button primary" href="#work">Explore my work</a><a class="text-link" href="assets/Rafael-Moraes-Resume.pdf" target="_blank" rel="noopener">View résumé</a></div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101310" />
+    <meta
+      name="description"
+      content="Rafael Moraes — Unity Game Developer. 7+ years building mobile gameplay, multiplayer systems, and polished player experiences with Unity and C#."
+    />
+    <meta property="og:title" content="Rafael Moraes | Unity Game Developer" />
+    <meta
+      property="og:description"
+      content="Selected gameplay, professional experience, and experiments in game development."
+    />
+    <meta property="og:type" content="website" />
+    <title>Rafael Moraes | Unity Game Developer</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" type="module"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="header wrap">
+      <a class="brand" href="#" aria-label="Rafael Moraes home"
+        ><span class="brand-icon">rm<span>·</span></span
+        ><span>RAFAEL MORAES</span></a
+      >
+      <nav aria-label="Main navigation">
+        <a href="#work">Work</a><a href="#about">About</a
+        ><a href="#experience">Experience</a>
+      </nav>
+      <a class="header-contact" href="#contact"
+        >Let’s talk <span class="contact-dot" aria-hidden="true"></span
+      ></a>
+    </header>
+    <main id="main">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="tiny-cross" aria-hidden="true">✳</span> UNITY GAME
+            DEVELOPER
+          </p>
+          <h1 id="hero-title">
+            Making systems.<br />Creating <span class="serif">play.</span>
+          </h1>
+          <p class="hero-description">
+            I’m Rafael, a game developer turning complex ideas into gameplay
+            that feels right. 7+ years building mobile experiences with Unity
+            &amp; C#.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#work">Explore my work</a
+            ><a
+              class="text-link"
+              href="assets/Rafael-Moraes-Resume.pdf"
+              target="_blank"
+              rel="noopener"
+              >View résumé</a
+            >
+          </div>
+        </div>
+        <div class="hero-side">
+          <span class="orbit-mark" aria-hidden="true">✳</span>
+          <p>GAMEPLAY. SYSTEMS. DETAIL.<br />Built for the player.</p>
+        </div>
+        <div class="hero-bottom">
+          <span>Unity / C# / Mobile / Multiplayer</span
+          ><span>SCROLL TO EXPLORE <span aria-hidden="true">↓</span></span>
+        </div>
+      </section>
+      <section id="work" class="work wrap" aria-labelledby="work-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">A LOOK INSIDE THE GAMES</p>
+            <h2 id="work-title">Selected <span class="serif">work.</span></h2>
+          </div>
+          <p>
+            From live mobile titles to playful experiments.<br />Watch the games
+            in motion.
+          </p>
+        </div>
+        <div class="work-toolbar">
+          <div class="filters" role="group" aria-label="Filter projects">
+            <button class="filter active" data-filter="all" aria-pressed="true">
+              All projects <span>07</span></button
+            ><button class="filter" data-filter="mobile" aria-pressed="false">
+              Mobile</button
+            ><button
+              class="filter"
+              data-filter="interactive"
+              aria-pressed="false"
+            >
+              Interactive</button
+            ><button
+              class="filter"
+              data-filter="prototype"
+              aria-pressed="false"
+            >
+              Prototypes
+            </button>
+          </div>
+          <span class="sound-note">◌ Sound is off by default</span>
+        </div>
+        <p id="filter-status" class="sr-only" aria-live="polite"></p>
+        <div id="project-grid" class="project-grid"></div>
+        <noscript
+          ><p>
+            Enable JavaScript to browse the project players, or open the
+            <a href="assets/videos/magic-puzzle-quest.mp4"
+              >Magic: The Gathering – Puzzle Quest reel</a
+            >
+            directly.
+          </p></noscript
+        >
+      </section>
+      <section id="about" class="about" aria-labelledby="about-title">
+        <div class="wrap about-layout">
+          <div>
+            <p class="eyebrow">THE DEVELOPER BEHIND THE GAME</p>
+            <h2 id="about-title">
+              Good gameplay.<br /><span class="serif"
+                >Thoughtful engineering.</span
+              >
+            </h2>
+          </div>
+          <div class="about-copy">
+            <p>
+              I’m a Unity Game Developer with 7+ years of professional
+              experience building mobile games. My work connects gameplay
+              systems, UI, multiplayer synchronization, and performance — the
+              details that bring a player’s experience together.
+            </p>
+            <p>
+              I’ve worked on unannounced mobile titles at Fortis Games and live
+              content for Magic: The Gathering – Puzzle Quest at Oktagon Games,
+              translating complex rules into playable systems.
+            </p>
+            <div class="skill-list" aria-label="Technical skills">
+              <span>Unity</span><span>C#</span><span>Gameplay systems</span
+              ><span>Multiplayer</span><span>UI development</span
+              ><span>Live operations</span><span>Android &amp; iOS</span
+              ><span>Optimization</span>
+            </div>
+          </div>
+          <div class="about-stat">
+            <strong>7<span>+</span></strong
+            ><span>Years of professional<br />game development</span>
+          </div>
+          <div class="about-footnote">
+            <span class="tiny-cross" aria-hidden="true">✳</span>
+            <p>Complex mechanics.<br />Clear player experiences.</p>
+          </div>
+        </div>
+      </section>
+      <section
+        id="experience"
+        class="experience wrap"
+        aria-labelledby="experience-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">WHERE I’VE BEEN</p>
+            <h2 id="experience-title">
+              Experience <span class="serif">&amp; craft.</span>
+            </h2>
+          </div>
+          <a
+            class="text-link"
+            href="assets/Rafael-Moraes-Resume.pdf"
+            target="_blank"
+            rel="noopener"
+            >Full résumé</a
+          >
+        </div>
+        <div class="experience-row">
+          <div class="job-date">MAR 2022 — NOV 2026</div>
+          <div>
+            <h3>Fortis Games</h3>
+            <span class="job-title">Game Developer · Remote</span>
+          </div>
+          <p>
+            Gameplay systems, metasystems, UI, and multiplayer synchronization
+            for unannounced mobile titles. Mobile performance optimization and
+            cross-disciplinary feature development.
+          </p>
+        </div>
+        <div class="experience-row">
+          <div class="job-date">FEB 2019 — MAR 2022</div>
+          <div>
+            <h3>Oktagon Games</h3>
+            <span class="job-title">Trainee → Game Developer</span>
+          </div>
+          <p>
+            Live content and complex card mechanics for Magic: The Gathering –
+            Puzzle Quest. Adapted tabletop rules into puzzle gameplay,
+            maintained live features, and resolved gameplay issues.
+          </p>
+        </div>
+        <div class="experience-row">
+          <div class="job-date">APR 2018 — JAN 2019</div>
+          <div>
+            <h3>Kuruvi</h3>
+            <span class="job-title">Software Development Trainee</span>
+          </div>
+          <p>
+            Software development support, programming, and debugging at Kuruvi –
+            Soluções Tecnológicas.
+          </p>
+        </div>
+        <div class="education">
+          <span class="eyebrow">EDUCATION</span>
+          <p>
+            Systems Analysis &amp; Development
+            <span>Instituto Federal do Paraná · 2017–2019</span>
+          </p>
+          <p>
+            Technical Degree in Information Technology
+            <span>Instituto Federal do Paraná · 2013–2016</span>
+          </p>
+        </div>
+      </section>
+      <section
+        id="contact"
+        class="contact wrap"
+        aria-labelledby="contact-title"
+      >
+        <p class="eyebrow">HAVE SOMETHING IN MIND?</p>
+        <div class="contact-layout">
+          <h2 id="contact-title">
+            Let’s make<br />something <span class="serif">playable.</span>
+          </h2>
+          <div>
+            <p>
+              A new game, a tricky system, or a conversation<br />about what
+              comes next.
+            </p>
+            <a class="button primary" href="mailto:raafael.mooraes@gmail.com"
+              >Get in touch</a
+            ><a
+              class="contact-link"
+              href="https://www.linkedin.com/in/rafa-moraes/"
+              target="_blank"
+              rel="noopener"
+              >Connect on LinkedIn</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer wrap">
+      <span>© <span id="year">2026</span> Rafael Moraes</span
+      ><span>Made with attention to the details.</span
+      ><a href="#">Back to top</a>
+    </footer>
+    <dialog id="project-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-top">
+        <span class="eyebrow">PROJECT SHOWCASE</span
+        ><button
+          id="close-dialog"
+          class="close-button"
+          aria-label="Close project"
+        >
+          ✕
+        </button>
       </div>
-      <div class="hero-side"><span class="orbit-mark" aria-hidden="true">✳</span><p>GAMEPLAY. SYSTEMS. DETAIL.<br>Built for the player.</p></div>
-      <div class="hero-bottom"><span>Unity / C# / Mobile / Multiplayer</span><span>SCROLL TO EXPLORE <span aria-hidden="true">↓</span></span></div>
-    </section>
-    <section id="work" class="work wrap" aria-labelledby="work-title">
-      <div class="section-heading"><div><p class="eyebrow">A LOOK INSIDE THE GAMES</p><h2 id="work-title">Selected <span class="serif">work.</span></h2></div><p>From live mobile titles to playful experiments.<br>Watch the games in motion.</p></div>
-      <div class="work-toolbar"><div class="filters" role="group" aria-label="Filter projects"><button class="filter active" data-filter="all" aria-pressed="true">All projects <span>07</span></button><button class="filter" data-filter="mobile" aria-pressed="false">Mobile</button><button class="filter" data-filter="interactive" aria-pressed="false">Interactive</button><button class="filter" data-filter="prototype" aria-pressed="false">Prototypes</button></div><span class="sound-note">◌ Sound is off by default</span></div>
-      <p id="filter-status" class="sr-only" aria-live="polite"></p>
-      <div id="project-grid" class="project-grid"></div>
-      <noscript><p>Enable JavaScript to browse the project players, or open the <a href="assets/videos/magic-puzzle-quest.mp4">Magic: The Gathering – Puzzle Quest reel</a> directly.</p></noscript>
-    </section>
-    <section id="about" class="about" aria-labelledby="about-title"><div class="wrap about-layout">
-      <div><p class="eyebrow">THE DEVELOPER BEHIND THE GAME</p><h2 id="about-title">Good gameplay.<br><span class="serif">Thoughtful engineering.</span></h2></div>
-      <div class="about-copy"><p>I’m a Unity Game Developer with 7+ years of professional experience building mobile games. My work connects gameplay systems, UI, multiplayer synchronization, and performance — the details that bring a player’s experience together.</p><p>I’ve worked on unannounced mobile titles at Fortis Games and live content for Magic: The Gathering – Puzzle Quest at Oktagon Games, translating complex rules into playable systems.</p><div class="skill-list" aria-label="Technical skills"><span>Unity</span><span>C#</span><span>Gameplay systems</span><span>Multiplayer</span><span>UI development</span><span>Live operations</span><span>Android &amp; iOS</span><span>Optimization</span></div></div>
-      <div class="about-stat"><strong>7<span>+</span></strong><span>Years of professional<br>game development</span></div><div class="about-footnote"><span class="tiny-cross" aria-hidden="true">✳</span><p>Complex mechanics.<br>Clear player experiences.</p></div>
-    </div></section>
-    <section id="experience" class="experience wrap" aria-labelledby="experience-title"><div class="section-heading"><div><p class="eyebrow">WHERE I’VE BEEN</p><h2 id="experience-title">Experience <span class="serif">&amp; craft.</span></h2></div><a class="text-link" href="assets/Rafael-Moraes-Resume.pdf" target="_blank" rel="noopener">Full résumé</a></div>
-      <div class="experience-row"><div class="job-date">MAR 2022 — NOV 2026</div><div><h3>Fortis Games</h3><span class="job-title">Game Developer · Remote</span></div><p>Gameplay systems, metasystems, UI, and multiplayer synchronization for unannounced mobile titles. Mobile performance optimization and cross-disciplinary feature development.</p></div>
-      <div class="experience-row"><div class="job-date">FEB 2019 — MAR 2022</div><div><h3>Oktagon Games</h3><span class="job-title">Trainee → Game Developer</span></div><p>Live content and complex card mechanics for Magic: The Gathering – Puzzle Quest. Adapted tabletop rules into puzzle gameplay, maintained live features, and resolved gameplay issues.</p></div>
-      <div class="experience-row"><div class="job-date">APR 2018 — JAN 2019</div><div><h3>Kuruvi</h3><span class="job-title">Software Development Trainee</span></div><p>Software development support, programming, and debugging at Kuruvi – Soluções Tecnológicas.</p></div>
-      <div class="education"><span class="eyebrow">EDUCATION</span><p>Systems Analysis &amp; Development <span>Instituto Federal do Paraná · 2017–2019</span></p><p>Technical Degree in Information Technology <span>Instituto Federal do Paraná · 2013–2016</span></p></div>
-    </section>
-    <section id="contact" class="contact wrap" aria-labelledby="contact-title"><p class="eyebrow">HAVE SOMETHING IN MIND?</p><div class="contact-layout"><h2 id="contact-title">Let’s make<br>something <span class="serif">playable.</span></h2><div><p>A new game, a tricky system, or a conversation<br>about what comes next.</p><a class="button primary" href="mailto:raafael.mooraes@gmail.com">Get in touch</a><a class="contact-link" href="https://www.linkedin.com/in/rafa-moraes/" target="_blank" rel="noopener">Connect on LinkedIn</a></div></div></section>
-  </main>
-  <footer class="footer wrap"><span>© <span id="year">2026</span> Rafael Moraes</span><span>Made with attention to the details.</span><a href="#">Back to top</a></footer>
-  <dialog id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span class="eyebrow">PROJECT SHOWCASE</span><button id="close-dialog" class="close-button" aria-label="Close project">✕</button></div><h2 id="dialog-title"></h2><div id="dialog-player"></div><div id="dialog-description"></div></dialog>
-</body>
+      <h2 id="dialog-title"></h2>
+      <div id="dialog-player"></div>
+      <div id="dialog-description"></div>
+    </dialog>
+  </body>
 </html>

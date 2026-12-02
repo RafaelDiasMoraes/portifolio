@@ -1,16 +1,18 @@
-import { readFile, access, stat } from 'node:fs/promises';
-const root = new URL('../', import.meta.url);
-const app = await readFile(new URL('app.js', root), 'utf8');
-const ids = [...app.matchAll(/id: '([^']+)'/g)].map(match => match[1]);
+import { readFile, access, stat } from "node:fs/promises";
+const root = new URL("../", import.meta.url);
+const app = await readFile(new URL("app.js", root), "utf8");
+const ids = [...app.matchAll(/id: ["']([^"']+)["']/g)].map((match) => match[1]);
 for (const id of ids) {
   for (const asset of [`assets/videos/${id}.mp4`, `assets/posters/${id}.jpg`]) {
     await access(new URL(asset, root));
-    if ((await stat(new URL(asset, root))).size === 0) throw new Error(`Empty asset: ${asset}`);
+    if ((await stat(new URL(asset, root))).size === 0)
+      throw new Error(`Empty asset: ${asset}`);
   }
 }
-if (ids.length !== 7 || new Set(ids).size !== ids.length) throw new Error('Expected seven distinct projects');
-const html = await readFile(new URL('index.html', root), 'utf8');
+if (ids.length !== 7 || new Set(ids).size !== ids.length)
+  throw new Error("Expected seven distinct projects");
+const html = await readFile(new URL("index.html", root), "utf8");
 for (const [, target] of html.matchAll(/(?:href|src)="([^"#]+)"/g)) {
   if (!/^(https?:|mailto:)/.test(target)) await access(new URL(target, root));
 }
-console.log('Verified seven project video/poster pairs and local page links.');
+console.log("Verified seven project video/poster pairs and local page links.");
