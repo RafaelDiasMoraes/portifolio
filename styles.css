@@ -916,9 +916,6 @@ dialog h2 {
     flex-wrap: wrap;
     gap: 12px;
   }
-  .footer > span:nth-child(2) {
-    display: none;
-  }
   dialog {
     padding: 16px;
   }
