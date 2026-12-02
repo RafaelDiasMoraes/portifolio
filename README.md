@@ -25,7 +25,7 @@ Push this repository to GitHub with `main` as its default branch. Under **Settin
 - `assets/Rafael-Moraes-Resume.pdf` is the supplied résumé.
 - DM Sans and Space Grotesk load from Google Fonts; local system fallbacks work offline.
 
-Videos load only when a project is opened. Each newly opened player starts muted at 25% volume and offers an explicit Unmute button, a volume slider, and native playback controls. Closing the dialog stops and unloads the video. Reduced-motion visitors get click-to-play instead of automatic playback.
+Gallery videos load when they enter view and loop silently. Offscreen, filtered, and background-tab previews pause, as do all previews while a detail dialog is open. A Pause previews button controls gallery motion; reduced-motion visitors start with previews paused. Clicking a preview opens its details. Each detail player starts muted at 25% volume and offers an explicit Unmute button, a volume slider, and native playback controls. Closing the dialog stops and unloads its video and resumes eligible gallery previews.
 
 ## Adding projects
 

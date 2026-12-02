@@ -283,6 +283,23 @@ h2 {
   color: var(--muted);
   white-space: nowrap;
 }
+.preview-options {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+.preview-toggle {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  padding: 7px 12px;
+  font-size: 13px;
+}
+.preview-toggle:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
 .project-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -318,7 +335,7 @@ h2 {
 .project-card.featured .project-media {
   aspect-ratio: 2.12;
 }
-.project-card.featured .project-media img {
+.project-card.featured .project-media video {
   object-fit: cover;
   object-position: center 43%;
 }
@@ -330,30 +347,20 @@ h2 {
   background: none;
   border: 0;
 }
-.project-open img {
-  transition: transform 0.5s;
-}
-.project-open:hover img {
-  transform: scale(1.025);
-}
-.play-circle {
+.preview-open-label {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  border: 1px solid #ffffff80;
-  border-radius: 50%;
-  width: 62px;
-  height: 62px;
-  display: grid;
-  place-items: center;
-  background: #10131080;
-  backdrop-filter: blur(10px);
-  font-size: 20px;
-  color: #fff;
+  bottom: 16px;
+  left: 16px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  background: #101310de;
+  font-size: 13px;
+  opacity: 0;
+  transition: opacity 0.2s;
 }
-.play-circle span {
-  margin-left: 3px;
+.project-open:hover .preview-open-label,
+.project-open:focus-visible .preview-open-label {
+  opacity: 1;
 }
 .media-label {
   position: absolute;
@@ -392,19 +399,6 @@ h2 {
   font-size: 13px;
   color: var(--muted);
   margin: 0;
-}
-.project-info button {
-  align-self: start;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: transparent;
-  min-width: 36px;
-  height: 36px;
-  font-size: 19px;
-}
-.project-info button:hover {
-  color: var(--accent);
-  border-color: var(--accent);
 }
 .project-summary {
   max-width: 700px;
@@ -859,11 +853,6 @@ dialog h2 {
     font-size: 9px;
     top: 12px;
     left: 12px;
-  }
-  .play-circle {
-    width: 50px;
-    height: 50px;
-    font-size: 17px;
   }
   .about {
     padding-block: 48px;

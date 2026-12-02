@@ -103,6 +103,43 @@ const dialog = document.querySelector("#project-dialog");
 const dialogPlayer = document.querySelector("#dialog-player");
 let activeVideo = null;
 let lastTrigger = null;
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const previewToggle = document.querySelector("#preview-toggle");
+let previewsPaused = reducedMotion.matches;
+const visiblePreviews = new Set();
+
+function syncPreviews() {
+  grid.querySelectorAll(".project-preview").forEach((video) => {
+    const shouldPlay =
+      !previewsPaused &&
+      !document.hidden &&
+      !dialog.open &&
+      !video.closest(".project-card").hidden &&
+      visiblePreviews.has(video);
+    if (shouldPlay) {
+      if (!video.hasAttribute("src")) video.src = video.dataset.src;
+      video.muted = true;
+      if (video.paused)
+        video.play().catch(() => {
+          /* Keep the poster if autoplay is blocked. */
+        });
+    } else video.pause();
+  });
+  previewToggle.textContent = previewsPaused
+    ? "Play previews"
+    : "Pause previews";
+}
+
+const previewObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (isIntersecting) visiblePreviews.add(target);
+      else visiblePreviews.delete(target);
+    });
+    syncPreviews();
+  },
+  { threshold: 0.1 },
+);
 
 for (const project of projects) {
   const card = document.createElement("article");
@@ -110,16 +147,31 @@ for (const project of projects) {
   card.dataset.category = project.category;
   card.innerHTML = `
     <div class="project-media">
-      <button class="project-open" data-project="${project.id}" aria-label="Watch ${project.title} showcase">
-        <img src="assets/posters/${project.id}.jpg" alt="Gameplay from ${project.title}" width="1280" height="720" loading="lazy">
-        <span class="play-circle" aria-hidden="true"><span>▶</span></span>
+      <button class="project-open" data-project="${project.id}" aria-label="Open ${project.title} details">
+        <video class="project-preview" data-src="assets/videos/${project.id}.mp4" poster="assets/posters/${project.id}.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback></video>
+        <span class="preview-open-label" aria-hidden="true">View project</span>
       </button>
       <span class="media-label">${project.label}</span><span class="media-duration">${project.duration}</span>
     </div>
-    <div class="project-info"><div><h3>${project.title}</h3><p>${project.categoryLabel} <span aria-hidden="true">/</span> ${project.studio}</p></div><button data-project="${project.id}" aria-label="View ${project.title} details">+</button></div>
+    <div class="project-info"><div><h3>${project.title}</h3><p>${project.categoryLabel} <span aria-hidden="true">/</span> ${project.studio}</p></div></div>
     <p class="project-summary">${project.summary}</p>`;
   grid.append(card);
+  const preview = card.querySelector(".project-preview");
+  preview.defaultMuted = true;
+  preview.muted = true;
+  preview.volume = 0.25;
+  previewObserver.observe(preview);
 }
+
+previewToggle.addEventListener("click", () => {
+  previewsPaused = !previewsPaused;
+  syncPreviews();
+});
+reducedMotion.addEventListener("change", () => {
+  previewsPaused = reducedMotion.matches;
+  syncPreviews();
+});
+syncPreviews();
 
 document.querySelectorAll(".filter").forEach((button) => {
   button.addEventListener("click", () => {
@@ -136,6 +188,7 @@ document.querySelectorAll(".filter").forEach((button) => {
     });
     document.querySelector("#filter-status").textContent =
       `${count} ${count === 1 ? "project" : "projects"} shown`;
+    syncPreviews();
   });
 });
 
@@ -214,6 +267,7 @@ grid.addEventListener("click", (event) => {
     dialogPlayer.append(error);
   });
   dialog.showModal();
+  syncPreviews();
   document.body.style.overflow = "hidden";
   document.querySelector("#close-dialog").focus();
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -249,8 +303,10 @@ dialog.addEventListener("close", () => {
   dialogPlayer.replaceChildren();
   document.body.style.overflow = "";
   lastTrigger?.focus();
+  syncPreviews();
 });
 document.addEventListener("visibilitychange", () => {
   if (document.hidden && activeVideo) activeVideo.pause();
+  syncPreviews();
 });
 document.querySelector("#year").textContent = new Date().getFullYear();
