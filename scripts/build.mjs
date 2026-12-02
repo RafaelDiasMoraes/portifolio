@@ -33,7 +33,7 @@ for (const directory of ["posters", "videos"]) {
     { recursive: true },
   );
 }
-for (const file of ["favicon.svg"]) {
+for (const file of ["favicon.svg", "social-preview.png"]) {
   await cp(
     new URL(`../assets/${file}`, import.meta.url),
     new URL(`assets/${file}`, output),
