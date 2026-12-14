@@ -1,6 +1,21 @@
 // Keep project content here so additional reels can be added without changing layout.
 const projects = [
   {
+    id: "overglitched",
+    title: "OverGlitched",
+    category: "prototype",
+    categoryLabel: "Game jam · Survival roguelike",
+    studio: "The MFG Gambler’s Jam",
+    label: "8-DAY GAME JAM",
+    duration: "0:30",
+    summary: "A survival roguelike where changing CPU speed and memory becomes part of your strategy.",
+    description: "Created by four game engineers for an eight-day game jam, OverGlitched challenges you to survive enemy hordes, collect and upgrade equipment, and push for a high score. Adjust CPU speed to change the pace of the game and memory to alter how many items you can carry.",
+    links: [
+      { label: "Play in browser on itch.io ↗", url: "https://rafos.itch.io/overglitched" },
+      { label: "View public project on GitHub ↗", url: "https://github.com/RafaelDiasMoraes/gamblers-jam-project" },
+    ],
+  },
+  {
     id: "magic-puzzle-quest",
     title: "Magic: The Gathering – Puzzle Quest",
     category: "mobile",
@@ -151,16 +166,18 @@ for (const project of projects) {
         <video class="project-preview" data-src="assets/videos/${project.id}.mp4" poster="assets/posters/${project.id}.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback></video>
         <span class="preview-open-label" aria-hidden="true">View project</span>
       </button>
-      <span class="media-label">${project.label}</span><span class="media-duration">${project.duration}</span>
+      <span class="media-label">${project.label}</span>${project.duration ? `<span class="media-duration">${project.duration}</span>` : ""}
     </div>
     <div class="project-info"><div><h3>${project.title}</h3><p>${project.categoryLabel} <span aria-hidden="true">/</span> ${project.studio}</p></div></div>
     <p class="project-summary">${project.summary}</p>`;
   grid.append(card);
   const preview = card.querySelector(".project-preview");
-  preview.defaultMuted = true;
-  preview.muted = true;
-  preview.volume = 0.25;
-  previewObserver.observe(preview);
+  if (preview) {
+    preview.defaultMuted = true;
+    preview.muted = true;
+    preview.volume = 0.25;
+    previewObserver.observe(preview);
+  }
 }
 
 previewToggle.addEventListener("click", () => {
@@ -230,6 +247,19 @@ grid.addEventListener("click", (event) => {
     const context = document.createElement("p");
     context.textContent = project.context;
     detailsLayout.append(context);
+  }
+  if (project.links) {
+    const links = document.createElement("div");
+    links.className = "project-links";
+    project.links.forEach(({ label, url }) => {
+      const link = document.createElement("a");
+      link.href = url;
+      link.textContent = label;
+      link.target = "_blank";
+      link.rel = "noopener";
+      links.append(link);
+    });
+    detailsLayout.append(links);
   }
   details.append(detailsLayout);
   activeVideo = dialogPlayer.querySelector("video");

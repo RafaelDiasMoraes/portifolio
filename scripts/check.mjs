@@ -9,8 +9,8 @@ for (const id of ids) {
       throw new Error(`Empty asset: ${asset}`);
   }
 }
-if (ids.length !== 7 || new Set(ids).size !== ids.length)
-  throw new Error("Expected seven distinct projects");
+if (ids.length !== 8 || new Set(ids).size !== ids.length)
+  throw new Error("Expected eight distinct projects");
 for (const page of ["index.html", "resume.html"]) {
   const html = await readFile(new URL(page, root), "utf8");
   for (const [, target] of html.matchAll(/(?:href|src)="([^"#]+)"/g)) {
@@ -18,5 +18,5 @@ for (const page of ["index.html", "resume.html"]) {
   }
 }
 console.log(
-  "Verified seven project video/poster pairs and links on both pages.",
+  "Verified eight project video/poster pairs, and links on both pages.",
 );

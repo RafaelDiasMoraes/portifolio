@@ -1225,3 +1225,6 @@ dialog h2 {
     gap: 16px 28px;
   }
 }
+
+.project-links { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.project-links a { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
