@@ -1,21 +1,6 @@
 // Keep project content here so additional reels can be added without changing layout.
 const projects = [
   {
-    id: "overglitched",
-    title: "OverGlitched",
-    category: "prototype",
-    categoryLabel: "Game jam · Survival roguelike",
-    studio: "The MFG Gambler’s Jam",
-    label: "8-DAY GAME JAM",
-    duration: "0:30",
-    summary: "A survival roguelike where changing CPU speed and memory becomes part of your strategy.",
-    description: "Created by four game engineers for an eight-day game jam, OverGlitched challenges you to survive enemy hordes, collect and upgrade equipment, and push for a high score. Adjust CPU speed to change the pace of the game and memory to alter how many items you can carry.",
-    links: [
-      { label: "Play in browser on itch.io ↗", url: "https://rafos.itch.io/overglitched" },
-      { label: "View public project on GitHub ↗", url: "https://github.com/RafaelDiasMoraes/gamblers-jam-project" },
-    ],
-  },
-  {
     id: "magic-puzzle-quest",
     title: "Magic: The Gathering – Puzzle Quest",
     category: "mobile",
@@ -33,6 +18,21 @@ const projects = [
       "Live feature maintenance and gameplay fixes",
     ],
     featured: true,
+  },
+  {
+    id: "overglitched",
+    title: "OverGlitched",
+    category: "prototype",
+    categoryLabel: "Game jam · Survival roguelike",
+    studio: "The MFG Gambler’s Jam",
+    label: "8-DAY GAME JAM",
+    duration: "0:30",
+    summary: "A survival roguelike where changing CPU speed and memory becomes part of your strategy.",
+    description: "Created by four game engineers for an eight-day game jam, OverGlitched challenges you to survive enemy hordes, collect and upgrade equipment, and push for a high score. Adjust CPU speed to change the pace of the game and memory to alter how many items you can carry.",
+    links: [
+      { label: "Play in browser on itch.io ↗", url: "https://rafos.itch.io/overglitched" },
+      { label: "View public project on GitHub ↗", url: "https://github.com/RafaelDiasMoraes/gamblers-jam-project" },
+    ],
   },
   {
     id: "cozy-farm",
